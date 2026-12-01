@@ -12,7 +12,10 @@ class Classement
                     $equipes[$nom] = ['nom' => $nom, 'j' => 0, 'pts' => 0, 'diff' => 0];
                 }
             }
-            // 
+            $equipes[$m['dom']]['j']++;
+            $equipes[$m['ext']]['j']++;
+            $equipes[$m['dom']]['diff'] += $m['sd'] - $m['se'];
+            $equipes[$m['ext']]['diff'] += $m['se'] - $m['sd'];
             if ($m['sd'] > $m['se']) {
                 $equipes[$m['dom']]['pts'] += 3;
             } elseif ($m['sd'] < $m['se']) {
