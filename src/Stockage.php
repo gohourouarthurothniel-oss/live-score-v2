@@ -15,9 +15,9 @@ class Stockage
         if (!is_file($fichier)) {
             return [];
         }
-    //     $donnees = json_decode((string) file_get_contents($fichier), true);
-    //     return is_array($donnees) ? $donnees : [];
-    // }
+        $donnees = json_decode((string) file_get_contents($fichier), true);
+        return is_array($donnees) ? $donnees : [];
+    }
 
     public static function ajouter(array $match): void
     {

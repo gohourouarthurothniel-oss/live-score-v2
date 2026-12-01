@@ -27,7 +27,7 @@ class Classement
         }
         $liste = array_values($equipes);
         usort($liste, function ($a, $b) {
-            return [['pts'], ['diff'], ['nom']] <=> [['pts'], ['diff'], ['nom']];
+            return [$b['pts'], $b['diff'], $a['nom']] <=> [$a['pts'], $a['diff'], $b['nom']];
         });
         return $liste;
     }
