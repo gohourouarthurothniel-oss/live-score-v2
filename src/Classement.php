@@ -5,7 +5,7 @@ class Classement
 {
     public static function calculer(array $matchs): array
     {
-        $equipes = []
+        $equipes = [];
         foreach ($matchs as $m) {
             foreach ([$m['dom'], $m['ext']] as $nom) {
                 if (!isset($equipes[$nom])) {
@@ -27,7 +27,7 @@ class Classement
         }
         $liste = array_values($equipes);
         usort($liste, function ($a, $b) {
-            return [$b['pts'], $b['diff'], $a['nom']] <=> [$a['pts'], $a['diff'], $b['nom']];
+            return [['pts'], ['diff'], ['nom']] <=> [['pts'], ['diff'], ['nom']];
         });
         return $liste;
     }
