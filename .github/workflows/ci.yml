@@ -21,4 +21,4 @@ jobs:
         with:
           php-version: "8.3"
       - name: Tests
-        run: phpp tests/run.php
+        run: php tests/run.php
