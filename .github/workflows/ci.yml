@@ -1,6 +1,7 @@
 name: CI Live Score
 on:
   push:
+    branches: [main]
   pull_request:
 jobs:
   lint:
@@ -22,3 +23,10 @@ jobs:
           php-version: "8.3"
       - name: Tests
         run: php tests/run.php
+  build:
+    needs: tests
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v6
+      - name: Build de l'image Docker
+        run: docker build -t live-score:${{ github.sha }} .
